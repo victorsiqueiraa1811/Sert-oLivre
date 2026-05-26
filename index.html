@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Missão Livres | Padre Marcos - PI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+
+        /* --- RESET E BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #000; 
+            color: #fff; 
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* --- FUNDO FIXO VIA URL (Não dá erro de carregamento local) --- */
+        .bg-background {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            /* Buscando imagem direto da internet + camada escura de 75% para dar leitura */
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=1200');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            gap: 25px;
+        }
+
+        /* --- CABEÇALHO --- */
+        .header-title h1 {
+            font-weight: 900;
+            font-size: clamp(2.5rem, 12vw, 5rem);
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .header-title .highlight {
+            color: #FF8C00;
+            display: block;
+            font-size: clamp(0.9rem, 4vw, 1.2rem);
+            letter-spacing: 3px;
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        .mission-info {
+            font-weight: 900;
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            background: rgba(255, 140, 0, 0.2);
+            border: 1px solid #FF8C00;
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* --- FRASES --- */
+        .impact-section { max-width: 500px; width: 100%; }
+        .impact-section p {
+            font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+            font-weight: 300;
+            font-style: italic;
+            opacity: 0.9;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .impact-section b { color: #FF8C00; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- CONTATO --- */
+        .contact-box { width: 100%; }
+        .contact-box p { font-size: 0.9rem; margin-bottom: 15px; opacity: 0.8; }
+
+        .social-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .btn-social {
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            flex: 1;
+            max-width: 160px;
+            transition: 0.3s;
+        }
+        .btn-social:hover { background: #fff; color: #000; }
+
+        /* --- BOTÃO PIX --- */
+        .offer-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .btn-pix {
+            background: #FF8C00;
+            color: #000;
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .btn-pix:hover { transform: scale(1.02); }
+
+        /* --- LINKS E CRÉDITOS --- */
+        .external-link { color: #fff; font-size: 0.85rem; opacity: 0.6; margin-top: 10px; text-decoration: underline; }
+        .external-link:hover { color: #FF8C00; opacity: 1; }
+        
+        .dev-credit { margin-top: 20px; font-size: 0.65rem; letter-spacing: 2px; opacity: 0.4; text-transform: uppercase; }
+
+        /* --- OVERLAY DE SUCESSO --- */
+        #success-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none; align-items: center; justify-content: center;
+            z-index: 1000; padding: 20px;
+        }
+        .success-card { background: #111; padding: 30px; border-radius: 25px; border: 1px solid #FF8C00; width: 100%; max-width: 320px; text-align: center; }
+        .btn-close { margin-top: 20px; background: #FF8C00; color: #000; padding: 15px; border-radius: 12px; border: none; font-weight: 900; width: 100%; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <!-- IMAGEM DE FUNDO FIXA (ONLINE) -->
+    <div class="bg-background"></div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="wrapper" id="main-content">
+        <div class="header-title">
+            <h1>MISSÃO LIVRES</h1>
+            <span class="highlight">PADRE MARCOS — PIAUÍ</span>
+        </div>
+
+        <div class="mission-info">18 A 26 DE JULHO</div>
+
+        <div class="impact-section">
+            <p>"Levando amor e esperança onde a sede por Deus clama por socorro."</p>
+            <b>"Deus tinha um único filho, e fez dele um missionário."</b>
+        </div>
+
+        <div class="contact-box">
+            <p>Dúvidas ou mais informações?</p>
+            <div class="social-btns">
+                <a href="https://wa.me/5541999846840" target="_blank" class="btn-social">WHATSAPP</a>
+                <a href="https://instagram.com/victor_siqueiraa_" target="_blank" class="btn-social">INSTAGRAM</a>
+            </div>
+        </div>
+
+        <div class="offer-section">
+            <h3 style="font-size: 1rem; margin-bottom: 15px; font-weight: 400;">Faça parte através da sua oferta</h3>
+            <button class="btn-pix" onclick="copyPix()">COPIAR CHAVE PIX</button>
+        </div>
+
+        <a href="https://impactolivres.com/missoes" target="_blank" class="external-link">Página oficial da missão</a>
+
+        <div class="dev-credit">DESIGNER: VICTOR SIQUEIRA</div>
+    </div>
+
+    <!-- POPUP SUCESSO -->
+    <div id="success-overlay">
+        <div class="success-card">
+            <h3 style="color: #FF8C00; margin-bottom: 10px;">COPIADO!</h3>
+            <p style="font-size: 0.9rem; line-height: 1.5;">A chave PIX foi copiada. Sua oferta viabiliza o amor no sertão.</p>
+            <button class="btn-close" onclick="closeOverlay()">VOLTAR</button>
+        </div>
+    </div>
+
+    <script>
+        function copyPix() {
+            const tempInput = document.createElement("input");
+            tempInput.value = "victor.siqueiraa1811@gmail.com";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            
+            document.getElementById('success-overlay').style.display = 'flex';
+            document.getElementById('main-content').style.filter = 'blur(8px)';
+        }
+        
+        function closeOverlay() {
+            document.getElementById('success-overlay').style.display = 'none';
+            document.getElementById('main-content').style.filter = 'none';
+        }
+    </script>
+</body>
+</html>
